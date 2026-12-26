@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SantriPath (PetaSantri) — Peta Jalan Kuliah, Beasiswa & Mentor Alumni Santri</title>
+  <meta
+    name="description"
+    content="Peta jalan santri dari pondok menuju kampus impian dan beasiswa dalam maupun luar negeri. Panduan interaktif, katalog beasiswa terkurasi, mentor kakak alumni, dan template gratis."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230B4F3A'/%3E%3Cpath d='M12 28C12 20 20 19 20 11' stroke='%23F0AD38' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='10.5' r='3' fill='%23FEF3D6'/%3E%3Cpath d='M28 28C28 22.5 24 21 21 18' stroke='%239FC5B4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            emeraldDeep: '#0B4F3A',
+            emeraldBrand: '#136F52',
+            sageSoft: '#E7F2ED',
+            sagePale: '#F2F7F4',
+            amberWarm: '#D98A16',
+            amberDark: '#B86E08',
+            amberSoft: '#FEF3D6',
+            ink: '#1F2933',
+            mutedInk: '#52606D',
+            offwhite: '#FBFBF8',
+            lineSoft: '#E3E8E4'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="has-bottom-bar bg-offwhite text-ink antialiased selection:bg-amberSoft selection:text-emeraldDeep">
+
+  <!-- ===================== TOP NAVBAR ===================== -->
+  <header
+    id="main-navbar"
+    class="sticky top-0 z-40 border-b border-transparent bg-offwhite/85 backdrop-blur-md transition-all duration-200"
+  >
+    <div class="mx-auto flex h-[70px] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#beranda" class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberWarm rounded-lg">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emeraldDeep text-white shadow-sm">
+          <svg class="h-6 w-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10 27C10 18.5 18 17.5 18 9.5" stroke="#F0AD38" stroke-width="3" stroke-linecap="round"/>
+            <path d="M26 27C26 21 22 19.2 19 16.5" stroke="#A8D5C2" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="18" cy="9.2" r="2.8" fill="#FEF3D6"/>
+            <circle cx="10" cy="27" r="2" fill="#F0AD38"/>
+            <circle cx="26" cy="27" r="1.9" fill="#A8D5C2"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="text-[18px] font-extrabold tracking-tight text-emeraldDeep">
+            Santri<span class="text-amberWarm">Path</span>
+          </span>
+          <span class="text-[10.5px] font-medium tracking-wide text-mutedInk">PetaSantri Indonesia</span>
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1">
+        <a href="#beranda" class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-mutedInk transition hover:bg-sageSoft hover:text-emeraldDeep">Beranda</a>
+        <a href="#peta-jalur" class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-mutedInk transition hover:bg-sageSoft hover:text-emeraldDeep">Peta Jalur</a>
+        <a href="#info-beasiswa" class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-mutedInk transition hover:bg-sageSoft hover:text-emeraldDeep">Info Beasiswa</a>
+        <a href="#mentor-alumni" class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-mutedInk transition hover:bg-sageSoft hover:text-emeraldDeep">Mentor Alumni</a>
+        <a href="#template" class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-mutedInk transition hover:bg-sageSoft hover:text-emeraldDeep">Template</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#peta-jalur"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emeraldDeep px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emeraldBrand active:scale-[0.98]"
+        >
+          <span>Mulai Peta Jalan</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-lineSoft bg-white text-emeraldDeep transition hover:bg-sageSoft md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <svg id="hamburger-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h12"/>
+          </svg>
+          <svg id="close-menu-icon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-lineSoft bg-white/98 px-4 pb-5 pt-3 shadow-lg md:hidden">
+      <nav aria-label="Navigasi Mobile" class="flex flex-col gap-1">
+        <a href="#beranda" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-sageSoft hover:text-emeraldDeep">Beranda</a>
+        <a href="#peta-jalur" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-sageSoft hover:text-emeraldDeep">Peta Jalur Kuliah</a>
+        <a href="#info-beasiswa" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-sageSoft hover:text-emeraldDeep">Info Beasiswa</a>
+        <a href="#mentor-alumni" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-sageSoft hover:text-emeraldDeep">Mentor Alumni</a>
+        <a href="#template" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-sageSoft hover:text-emeraldDeep">Template & Amunisi</a>
+        <div class="mt-2 pt-2 border-t border-lineSoft">
+          <a
+            href="#peta-jalur"
+            class="mobile-nav-item flex w-full items-center justify-center gap-2 rounded-xl bg-amberWarm px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-amberDark"
+          >
+            <span>Mulai Peta Jalan Sekarang</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="beranda" class="hero-pattern relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <!-- Trust Badge -->
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-emeraldDeep shadow-sm backdrop-blur">
+              <span class="flex h-2 w-2 rounded-full bg-amberWarm"></span>
+              <span>100% Gratis untuk Santri &bull; Berbasis Komunitas Alumni</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="mt-5 text-[2rem] font-extrabold leading-[1.15] tracking-tight text-emeraldDeep sm:text-[2.75rem] lg:text-[3.1rem]">
+              Bingung Habis Mondok Mau Kuliah di Mana?
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-4 max-w-xl mx-auto lg:mx-0 text-[15.5px] leading-relaxed text-mutedInk sm:text-[17px]">
+              Temukan peta jalan kuliah &amp; beasiswa khusus santri MA/SMK pesantren, lengkap dengan bimbingan langsung dari kakak alumni.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <a
+                href="#info-beasiswa"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-amberWarm px-6 py-3.5 text-[15px] font-bold text-white shadow-md shadow-amber-900/15 transition hover:bg-amberDark active:scale-[0.98]"
+              >
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                <span>Lihat Peta Beasiswa</span>
+              </a>
+
+              <a
+                href="#mentor-alumni"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-emeraldDeep/20 bg-white px-6 py-3.5 text-[15px] font-bold text-emeraldDeep transition hover:border-emeraldDeep hover:bg-sageSoft active:scale-[0.98]"
+              >
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Cari Mentor Alumni</span>
+              </a>
+            </div>
+
+            <!-- Tagline Quote -->
+            <p class="mt-6 text-xs font-medium italic text-mutedInk/90 sm:text-[13px]">
+              &ldquo;Peta jalan santri dari pondok menuju kampus impian dan beasiswa dalam maupun luar negeri.&rdquo;
+            </p>
+
+            <!-- Compact Stats Strip -->
+            <div class="mt-8 grid grid-cols-3 gap-3 border-t border-lineSoft pt-6 text-left">
+              <div>
+                <p class="text-xl font-extrabold text-emeraldDeep sm:text-2xl">6+</p>
+                <p class="text-[11.5px] font-medium leading-snug text-mutedInk sm:text-xs">Beasiswa dalam &amp; luar negeri</p>
+              </div>
+              <div>
+                <p class="text-xl font-extrabold text-emeraldDeep sm:text-2xl">6</p>
+                <p class="text-[11.5px] font-medium leading-snug text-mutedInk sm:text-xs">Mentor kakak alumni aktif</p>
+              </div>
+              <div>
+                <p class="text-xl font-extrabold text-emeraldDeep sm:text-2xl">4</p>
+                <p class="text-[11.5px] font-medium leading-snug text-mutedInk sm:text-xs">Template &amp; surat siap pakai</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Card -->
+          <div class="lg:col-span-6">
+            <div class="relative mx-auto max-w-lg lg:max-w-none">
+              <div class="overflow-hidden rounded-3xl border border-lineSoft bg-[#F7F6F0] p-2 shadow-soft">
+                <img
+                  src="assets/hero-santri.jpg"
+                  alt="Ilustrasi santri putra dan putri melangkah di jalan menuju kampus impian dalam dan luar negeri"
+                  class="aspect-[4/3] w-full rounded-2xl object-cover"
+                  loading="eager"
+                />
+              </div>
+
+              <!-- Floating Live Checklist Progress Pill -->
+              <a
+                href="#peta-jalur"
+                class="float-gentle absolute -bottom-4 left-3 right-3 flex items-center justify-between gap-3 rounded-2xl border border-emerald-100 bg-white/95 px-4 py-3 shadow-soft backdrop-blur transition hover:border-emerald-300 sm:left-5 sm:right-auto sm:min-w-[290px]"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sageSoft text-emeraldDeep">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-amberDark">Progres Checklist Kamu</p>
+                    <p id="hero-progress-text" class="text-sm font-bold text-emeraldDeep">0 dari 39 langkah selesai</p>
+                  </div>
+                </div>
+                <span id="hero-progress-pct" class="rounded-lg bg-amberSoft px-2.5 py-1 text-xs font-extrabold text-amberDark">0%</span>
+              </a>
+
+              <!-- Top Right Subtle Badge -->
+              <div class="hidden sm:flex absolute -top-3 -right-2 items-center gap-1.5 rounded-full border border-amber-200 bg-white px-3.5 py-1.5 text-xs font-bold text-emeraldDeep shadow-sm">
+                <svg class="h-3.5 w-3.5 text-amberWarm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+                </svg>
+                <span>Ramah Santri MA &amp; SMK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: PETA JALUR INTERAKTIF ===================== -->
+    <section id="peta-jalur" class="border-t border-lineSoft bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Heading -->
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sageSoft px-3 py-1 text-xs font-bold text-emeraldDeep">
+            Langkah Demi Langkah
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-emeraldDeep sm:text-3xl lg:text-[2.15rem]">
+            Peta Jalur Kuliah &amp; Beasiswa
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-mutedInk sm:text-[15.5px]">
+            Pilih jalur tujuanmu di bawah ini. Centang setiap langkah yang sudah kamu selesaikan—progresmu otomatis tersimpan di HP atau laptop ini.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mt-8 flex justify-center">
+          <div
+            role="tablist"
+            aria-label="Pilihan Jalur Kuliah dan Beasiswa"
+            class="no-scrollbar flex w-full max-w-2xl gap-1.5 overflow-x-auto rounded-2xl border border-lineSoft bg-offwhite p-1.5 sm:w-auto sm:justify-center"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-dalam-negeri"
+              data-track="dalam-negeri"
+              aria-selected="true"
+              aria-controls="roadmap-panel"
+              class="roadmap-tab flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>
+              </svg>
+              <span>Dalam Negeri</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-timur-tengah"
+              data-track="timur-tengah"
+              aria-selected="false"
+              aria-controls="roadmap-panel"
+              class="roadmap-tab flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+              </svg>
+              <span>Timur Tengah</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-luar-negeri"
+              data-track="luar-negeri"
+              aria-selected="false"
+              aria-controls="roadmap-panel"
+              class="roadmap-tab flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <span>Luar Negeri Umum</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Roadmap Panel -->
+        <div
+          id="roadmap-panel"
+          role="tabpanel"
+          aria-labelledby="tab-dalam-negeri"
+          class="mt-8"
+        >
+          <!-- Track Overview + Progress Bar (Rendered dynamically by app.js) -->
+          <div id="roadmap-summary-card" class="rounded-2xl border border-lineSoft bg-sagePale p-5 sm:p-6"></div>
+
+          <!-- Vertical Interactive Timeline (Rendered dynamically by app.js) -->
+          <div id="roadmap-timeline" class="mt-8 space-y-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: KATALOG BEASISWA ===================== -->
+    <section id="info-beasiswa" class="section-subtle-grid border-t border-lineSoft bg-offwhite py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Heading -->
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amberSoft px-3 py-1 text-xs font-bold text-amberDark">
+              Terkurasi untuk Santri
+            </span>
+            <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-emeraldDeep sm:text-3xl lg:text-[2.15rem]">
+              Katalog Beasiswa Terkurasi
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-mutedInk sm:text-[15.5px]">
+              Ringkasan beasiswa nyata lengkap dengan syarat khusus santri, perkiraan jadwal, dan tautan resmi penyelenggara.
+            </p>
+          </div>
+
+          <!-- Compact Search -->
+          <div class="relative w-full md:w-72">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mutedInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="scholarship-search"
+              type="search"
+              placeholder="Cari PBSB, Al-Azhar, Tahfidz..."
+              aria-label="Cari beasiswa"
+              class="w-full rounded-xl border border-lineSoft bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-mutedInk/70 shadow-sm focus:border-emeraldBrand focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20"
+            />
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="no-scrollbar mt-6 flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-filter="Semua" class="scholarship-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Semua</button>
+          <button type="button" data-filter="Dalam Negeri" class="scholarship-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Dalam Negeri</button>
+          <button type="button" data-filter="Timur Tengah" class="scholarship-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Timur Tengah</button>
+          <button type="button" data-filter="Luar Negeri Umum" class="scholarship-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Luar Negeri Umum</button>
+          <button type="button" data-filter="Jalur Tahfidz" class="scholarship-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Jalur Tahfidz</button>
+          <button
+            type="button"
+            id="saved-filter-btn"
+            data-filter="Tersimpan"
+            class="scholarship-filter shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Tersimpan (<span id="saved-count">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- Scholarship Grid -->
+        <div id="scholarship-grid" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="scholarship-empty" class="hidden mt-8 rounded-2xl border border-dashed border-lineSoft bg-white p-10 text-center">
+          <p class="text-base font-bold text-emeraldDeep">Belum ada beasiswa yang cocok dengan filter ini.</p>
+          <p class="mt-1 text-sm text-mutedInk">Coba ubah kata kunci pencarian atau pilih kategori &ldquo;Semua&rdquo;.</p>
+          <button type="button" id="reset-scholarship-filter" class="mt-4 rounded-xl bg-sageSoft px-4 py-2 text-sm font-bold text-emeraldDeep hover:bg-emerald-100">
+            Tampilkan Semua Beasiswa
+          </button>
+        </div>
+
+        <p class="mt-6 text-center text-xs text-mutedInk">
+          *Periode pendaftaran bersifat perkiraan tahunan. Selalu cek pengumuman resmi di laman penyelenggara masing-masing.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: MENTOR KAKAK ALUMNI ===================== -->
+    <section id="mentor-alumni" class="border-t border-lineSoft bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sageSoft px-3 py-1 text-xs font-bold text-emeraldDeep">
+            Bimbingan Akrab &amp; Gratis
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-emeraldDeep sm:text-3xl lg:text-[2.15rem]">
+            Direktori Mentor Kakak Alumni
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-mutedInk sm:text-[15.5px]">
+            Bingung pilih jurusan, cara bikin esai, atau urus tazkiyah pondok? Sapa kakak alumni yang pernah melewati perjalanan yang sama.
+          </p>
+        </div>
+
+        <!-- Mentor Track Filter -->
+        <div class="no-scrollbar mt-7 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-mentor-filter="Semua" class="mentor-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Semua Mentor</button>
+          <button type="button" data-mentor-filter="Dalam Negeri" class="mentor-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Dalam Negeri</button>
+          <button type="button" data-mentor-filter="Timur Tengah" class="mentor-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Timur Tengah</button>
+          <button type="button" data-mentor-filter="Luar Negeri" class="mentor-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Luar Negeri</button>
+          <button type="button" data-mentor-filter="Review Esai" class="mentor-filter shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition">Review Esai</button>
+        </div>
+
+        <!-- Mentor Grid -->
+        <div id="mentor-grid" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- Adab / Friendly Etiquette Note -->
+        <div class="mt-8 rounded-2xl border border-emerald-100 bg-sagePale px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emeraldDeep shadow-sm">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
+          <div class="text-xs sm:text-sm leading-relaxed text-mutedInk">
+            <strong class="text-emeraldDeep">Tips Adab Menghubungi Mentor:</strong>
+            Saat menekan tombol WhatsApp, pesan pembuka otomatis sudah kami siapkan. Jangan lupa lengkapi nama &amp; asal pondokmu, sapa dengan sopan, dan maklumi jika kakak mentor sedang kuliah atau ujian.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: TEMPLATE & AMUNISI GRATIS ===================== -->
+    <section id="template" class="border-t border-lineSoft bg-offwhite py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amberSoft px-3 py-1 text-xs font-bold text-amberDark">
+              Siap Pakai &amp; Gratis
+            </span>
+            <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-emeraldDeep sm:text-3xl lg:text-[2.15rem]">
+              Template &amp; Amunisi Gratis
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-mutedInk sm:text-[15.5px]">
+              Tidak perlu mulai dari layar kosong. Lihat preview, salin teks, atau langsung unduh berkas yang paling sering dibutuhkan santri.
+            </p>
+          </div>
+        </div>
+
+        <div id="template-grid" class="mt-8 grid gap-5 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CALLOUT CTA BANNER ===================== -->
+    <section class="border-t border-lineSoft bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-emeraldDeep px-6 py-10 text-center text-white shadow-soft sm:px-12 sm:py-12 lg:flex lg:items-center lg:justify-between lg:text-left">
+          <!-- Subtle decorative rings -->
+          <div class="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full border-[26px] border-white/5"></div>
+          <div class="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-amberWarm/15 blur-2xl"></div>
+
+          <div class="relative max-w-xl">
+            <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amberSoft">
+              Dari Alumni, untuk Adik Kelas
+            </span>
+            <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Sudah Kuliah atau Dapat Beasiswa? Yuk Jadi Mentor!
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-emerald-100 sm:text-[15px]">
+              Cukup luangkan 1–2 jam per bulan lewat chat santai. Satu saran tulusmu bisa membuka jalan besar bagi santri di pondok.
+            </p>
+          </div>
+
+          <div class="relative mt-6 shrink-0 lg:mt-0">
+            <button
+              type="button"
+              id="open-mentor-cta-btn"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-amberWarm px-6 py-3.5 text-sm sm:text-[15px] font-bold text-white shadow-md transition hover:bg-amberDark active:scale-[0.98]"
+            >
+              <span>Ingin Jadi Mentor Alumni?</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-lineSoft bg-sagePale pt-12 pb-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Brand Info -->
+        <div class="sm:col-span-2">
+          <a href="#beranda" class="inline-flex items-center gap-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emeraldDeep text-white">
+              <svg class="h-5 w-5" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 27C10 18.5 18 17.5 18 9.5" stroke="#F0AD38" stroke-width="3" stroke-linecap="round"/>
+                <path d="M26 27C26 21 22 19.2 19 16.5" stroke="#A8D5C2" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="18" cy="9.2" r="2.8" fill="#FEF3D6"/>
+              </svg>
+            </span>
+            <span class="text-lg font-extrabold text-emeraldDeep">
+              Santri<span class="text-amberWarm">Path</span>
+              <span class="ml-1 text-xs font-semibold text-mutedInk">(PetaSantri)</span>
+            </span>
+          </a>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-mutedInk">
+            Platform komunitas gratis untuk membantu santri lulusan MA/SMK pesantren memetakan kuliah, beasiswa dalam maupun luar negeri, dan terhubung langsung dengan kakak alumni.
+          </p>
+        </div>
+
+        <!-- Quick Nav -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldDeep">Navigasi Cepat</h3>
+          <ul class="mt-3 space-y-2 text-sm text-mutedInk">
+            <li><a href="#beranda" class="transition hover:text-emeraldDeep">Beranda</a></li>
+            <li><a href="#peta-jalur" class="transition hover:text-emeraldDeep">Peta Jalur Kuliah</a></li>
+            <li><a href="#info-beasiswa" class="transition hover:text-emeraldDeep">Info Beasiswa</a></li>
+            <li><a href="#mentor-alumni" class="transition hover:text-emeraldDeep">Mentor Alumni</a></li>
+            <li><a href="#template" class="transition hover:text-emeraldDeep">Template Gratis</a></li>
+          </ul>
+        </div>
+
+        <!-- Community CTA -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldDeep">Komunitas Alumni</h3>
+          <p class="mt-3 text-sm text-mutedInk leading-relaxed">
+            Mari bantu lebih banyak adik santri berani bermimpi besar dan terarah.
+          </p>
+          <button
+            type="button"
+            id="footer-mentor-btn"
+            class="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-emeraldDeep/25 bg-white px-4 py-2 text-sm font-bold text-emeraldDeep shadow-sm transition hover:border-emeraldDeep hover:bg-sageSoft"
+          >
+            <span>Ingin Jadi Mentor Alumni?</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-2 border-t border-lineSoft pt-6 text-xs text-mutedInk sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 2026 <strong class="text-emeraldDeep">SantriPath (PetaSantri)</strong>. Dibuat dengan semangat khidmah untuk santri Indonesia.</p>
+        <p>Nomor WA mentor &amp; sebagian jadwal merupakan data contoh (demo).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MOBILE BOTTOM BAR ===================== -->
+  <nav
+    aria-label="Navigasi Cepat Mobile"
+    class="pb-safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-lineSoft bg-white/95 backdrop-blur-lg shadow-[0_-6px_24px_-12px_rgba(11,79,58,0.12)] md:hidden"
+  >
+    <div class="mx-auto grid max-w-md grid-cols-5 px-1 pt-1.5">
+      <a href="#beranda" data-section="beranda" class="bottom-nav-link active flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold text-mutedInk transition">
+        <span class="bottom-nav-pill flex h-7 w-11 items-center justify-center rounded-full transition">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+        <span>Beranda</span>
+      </a>
+
+      <a href="#peta-jalur" data-section="peta-jalur" class="bottom-nav-link flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold text-mutedInk transition">
+        <span class="bottom-nav-pill flex h-7 w-11 items-center justify-center rounded-full transition">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </span>
+        <span>Jalur</span>
+      </a>
+
+      <a href="#info-beasiswa" data-section="info-beasiswa" class="bottom-nav-link flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold text-mutedInk transition">
+        <span class="bottom-nav-pill flex h-7 w-11 items-center justify-center rounded-full transition">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <span>Beasiswa</span>
+      </a>
+
+      <a href="#mentor-alumni" data-section="mentor-alumni" class="bottom-nav-link flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold text-mutedInk transition">
+        <span class="bottom-nav-pill flex h-7 w-11 items-center justify-center rounded-full transition">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span>Mentor</span>
+      </a>
+
+      <a href="#template" data-section="template" class="bottom-nav-link flex flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold text-mutedInk transition">
+        <span class="bottom-nav-pill flex h-7 w-11 items-center justify-center rounded-full transition">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </span>
+        <span>Template</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===================== MODAL: DETAIL BEASISWA ===================== -->
+  <div
+    id="scholarship-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emeraldDeep/45 p-0 sm:p-4 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="scholarship-modal-title"
+  >
+    <div class="modal-panel relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl">
+      <div id="scholarship-modal-body" class="overflow-y-auto p-5 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: PREVIEW TEMPLATE ===================== -->
+  <div
+    id="template-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emeraldDeep/45 p-0 sm:p-4 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="template-modal-title"
+  >
+    <div class="modal-panel relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl">
+      <div id="template-modal-body" class="flex flex-col overflow-hidden max-h-[90vh]"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: JADI MENTOR ALUMNI ===================== -->
+  <div
+    id="mentor-join-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emeraldDeep/45 p-0 sm:p-4 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mentor-join-title"
+  >
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block rounded-full bg-sageSoft px-2.5 py-0.5 text-[11px] font-bold text-emeraldDeep">Komunitas Alumni</span>
+          <h3 id="mentor-join-title" class="mt-2 text-xl font-extrabold text-emeraldDeep">Gabung Jadi Mentor SantriPath</h3>
+          <p class="mt-1 text-sm text-mutedInk">Bantu adik kelas dari pondok menyiapkan langkah kuliah &amp; beasiswa.</p>
+        </div>
+        <button type="button" data-close-modal="mentor-join-modal" class="rounded-xl p-2 text-mutedInk transition hover:bg-sageSoft hover:text-emeraldDeep" aria-label="Tutup modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="mentor-join-form" class="mt-5 space-y-3.5">
+        <div>
+          <label for="mj-name" class="block text-xs font-bold text-ink mb-1">Nama Lengkap</label>
+          <input id="mj-name" required type="text" placeholder="Contoh: Ahmad Zaki" class="w-full rounded-xl border border-lineSoft px-3.5 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20" />
+        </div>
+        <div>
+          <label for="mj-pondok" class="block text-xs font-bold text-ink mb-1">Asal Pondok Pesantren (Alumni)</label>
+          <input id="mj-pondok" required type="text" placeholder="Contoh: PP Al-Hikmah Brebes" class="w-full rounded-xl border border-lineSoft px-3.5 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20" />
+        </div>
+        <div>
+          <label for="mj-campus" class="block text-xs font-bold text-ink mb-1">Kampus / Jurusan / Beasiswa Saat Ini</label>
+          <input id="mj-campus" required type="text" placeholder="Contoh: UI - Akuntansi (Awardee PBSB)" class="w-full rounded-xl border border-lineSoft px-3.5 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20" />
+        </div>
+        <div>
+          <label for="mj-topic" class="block text-xs font-bold text-ink mb-1">Topik yang Paling Bisa Dibantu</label>
+          <select id="mj-topic" class="w-full rounded-xl border border-lineSoft bg-white px-3.5 py-2.5 text-sm focus:border-emeraldBrand focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20">
+            <option>Persiapan SNBT &amp; Kampus Dalam Negeri</option>
+            <option>Jalur Timur Tengah (Al-Azhar / Madinah / Maroko)</option>
+            <option>Beasiswa Luar Negeri &amp; Review Esai</option>
+            <option>Jalur Tahfidz &amp; PTKIN</option>
+          </select>
+        </div>
+        <button type="submit" class="mt-2 w-full rounded-xl bg-emeraldDeep px-5 py-3 text-sm font-bold text-white transition hover:bg-emeraldBrand">
+          Kirim Pendaftaran Mentor
+        </button>
+      </form>
+
+      <div id="mentor-join-success" class="hidden mt-5 rounded-2xl border border-emerald-200 bg-sagePale p-5 text-center">
+        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emeraldDeep text-white">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+        </span>
+        <h4 class="mt-3 text-base font-extrabold text-emeraldDeep">Jazakallah Khair, Data Terkirim!</h4>
+        <p id="mentor-join-success-msg" class="mt-1.5 text-sm text-mutedInk leading-relaxed"></p>
+        <button type="button" data-close-modal="mentor-join-modal" class="mt-4 rounded-xl bg-emeraldDeep px-5 py-2.5 text-sm font-bold text-white hover:bg-emeraldBrand">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: KONFIRMASI RESET CHECKLIST ===================== -->
+  <div
+    id="reset-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-emeraldDeep/45 p-4 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-modal-title"
+  >
+    <div class="modal-panel w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl text-center">
+      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amberSoft text-amberDark">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+      </span>
+      <h3 id="reset-modal-title" class="mt-3 text-lg font-extrabold text-emeraldDeep">Reset Checklist Jalur Ini?</h3>
+      <p id="reset-modal-desc" class="mt-1.5 text-sm text-mutedInk">Semua tanda centang pada jalur yang sedang dibuka akan dikembalikan ke 0%.</p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" data-close-modal="reset-modal" class="rounded-xl border border-lineSoft bg-white px-4 py-2.5 text-sm font-bold text-ink hover:bg-sagePale">
+          Batal
+        </button>
+        <button type="button" id="confirm-reset-btn" class="rounded-xl bg-amberWarm px-4 py-2.5 text-sm font-bold text-white hover:bg-amberDark">
+          Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-24 left-1/2 z-[60] hidden -translate-x-1/2 rounded-full bg-emeraldDeep px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xl md:bottom-7"
+  ></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

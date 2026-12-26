@@ -1,0 +1,230 @@
+:root {
+  --emerald-950: #062f23;
+  --emerald-900: #0b4f3a;
+  --emerald-800: #0f6248;
+  --emerald-700: #136f52;
+  --sage-100: #e7f2ed;
+  --sage-50: #f2f7f4;
+  --amber-600: #c0740c;
+  --amber-500: #d98a16;
+  --amber-400: #f0ad38;
+  --amber-100: #fef3d6;
+  --bg-page: #fbfbf8;
+  --text-main: #1f2933;
+  --text-muted: #52606d;
+  --border-soft: #e3e8e4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle Islamic geometric dot/lattice backdrop for hero */
+.hero-pattern {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(19, 111, 82, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(217, 138, 22, 0.08) 0%, transparent 42%),
+    radial-gradient(rgba(11, 79, 58, 0.065) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+.section-subtle-grid {
+  background-image: linear-gradient(to right, rgba(11, 79, 58, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 79, 58, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Custom soft shadows */
+.shadow-soft {
+  box-shadow: 0 8px 30px -12px rgba(11, 79, 58, 0.09), 0 2px 8px -2px rgba(31, 41, 51, 0.04);
+}
+
+.shadow-soft-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.shadow-soft-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -16px rgba(11, 79, 58, 0.16), 0 4px 12px -4px rgba(31, 41, 51, 0.06);
+}
+
+/* Animated navbar glass border on scroll */
+.navbar-scrolled {
+  background-color: rgba(251, 251, 248, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px -8px rgba(11, 79, 58, 0.1);
+  border-bottom-color: rgba(227, 232, 228, 0.95);
+}
+
+/* Tab & Filter horizontal scroll without ugly scrollbars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Checkbox styling for roadmap */
+.roadmap-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.45rem;
+  border: 2px solid #9fb3aa;
+  background-color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+  margin-top: 0.125rem;
+}
+
+.roadmap-checkbox:hover {
+  border-color: var(--emerald-700);
+  background-color: var(--sage-50);
+}
+
+.roadmap-checkbox:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
+}
+
+.roadmap-checkbox:checked {
+  background-color: var(--emerald-800);
+  border-color: var(--emerald-800);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 0.85rem;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.roadmap-item-done .roadmap-item-title {
+  text-decoration: line-through;
+  color: #6b7b75;
+}
+
+/* Vertical timeline line */
+.timeline-line {
+  position: absolute;
+  left: 1.15rem;
+  top: 2.5rem;
+  bottom: -1rem;
+  width: 2px;
+  background: linear-gradient(to bottom, #9fc5b4, #e3e8e4);
+}
+
+@media (min-width: 640px) {
+  .timeline-line {
+    left: 1.45rem;
+  }
+}
+
+/* Modal animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-backdrop {
+  animation: backdropFadeIn 0.2s ease-out forwards;
+}
+
+.modal-panel {
+  animation: modalFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Toast notification */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-animate {
+  animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Safe area padding for mobile bottom bar */
+.pb-safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+body.has-bottom-bar {
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  body.has-bottom-bar {
+    padding-bottom: 0;
+  }
+}
+
+/* Active bottom-bar state */
+.bottom-nav-link.active {
+  color: var(--emerald-900);
+}
+
+.bottom-nav-link.active .bottom-nav-pill {
+  background-color: var(--sage-100);
+  color: var(--emerald-900);
+}
+
+/* Template preview typography */
+.template-preview-content {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  white-space: pre-wrap;
+  line-height: 1.72;
+}
+
+/* Floating gentle motion for hero badge */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.float-gentle {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-gentle,
+  .modal-panel,
+  .modal-backdrop,
+  .toast-animate {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
